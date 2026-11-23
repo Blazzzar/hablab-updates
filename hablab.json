@@ -14,17 +14,22 @@
 			}
 		},
 		"beta": {
-			"version": "1.12.0",
+			"version": "1.13.0",
 			"requires": "5.8",
 			"tested": "6.8",
 			"requires_php": "7.4",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.12.0.zip",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.13.0.zip",
 			"sections": {
-				"changelog": "<h4>1.12.0</h4><p>New **Log** tab — a done list (Chris's layout A, \"day ledger\"): the opposite of a to-do list, one ruled page per day. Type what you finished, press Enter, and the line is stamped with the device's clock time and added to the page; the input stays focused for the next one. Navigation is the Exercise tab's Monday-start week strip (‹ › page a week, tap the day heading or `▾ SHOW MONTH` to unfold the month in place), except each cell shows that day's count instead of a dot, and the line under the heading reads `4 DONE · NOV 71` (the day, then the month). Tap a line to edit its text or time, or delete it. You can backfill an earlier day — those entries carry no time (shown as `—`, sorted after the timed ones) until you give them one; days after today are inert; archived months follow the sheet's lock and the gear menu's unlock. Stats gains a \"logged done\" tile for the viewed month. Server: new `log_entries` table (created by the version-bump self-heal), `POST /log`, `PUT|DELETE /log/<id>`, the month payload gains `log`, the back-arrow floor (`first_data_month()`) counts log entries, and backups/export/import carry the table — importing a backup written before 1.12.0 leaves the current log untouched. Notes are stored as one line of plain text (whitespace collapsed, 300 characters max) and rendered as text, never HTML. Also: the \"Time Blocks\" tab is now just **Blocks**, which is what makes room for a sixth tab; the compact tab-bar style now starts at 600px wide instead of 500px so six tabs never overflow. Pure helpers in a new `lib/log.js`, unit-tested under node alongside new PHP checks.</p>"
+				"changelog": "<h4>1.13.0</h4><p>Cardio rows on the Exercise sheet (Chris's layout A). Every exercise is now either **strength** or **cardio**; a cardio exercise's row drops the sets grid and shows just two big boxes — **miles** and **time**. They read and write the same `dist` / `time` values the small cardio column always stored, so every walk and run already logged appears in the new boxes untouched, and the \"last time\" ghosts keep working. In the time box the phone's number pad (which has a decimal point but no colon) types a colon for you: `32.15` reads `32:15`, `1.05.30` reads `1:05:30`; plain minutes (`32`) are still fine. Strength rows are unchanged, small cardio column included, and \"+ SET\" leaves cardio rows alone. The master list (\"EXERCISES…\") gains a strength | cardio switch per exercise — flip it and every sheet follows at once, nothing already logged is erased — and both \"new exercise\" forms get the same switch, pre-set from the name (Walk / Run / Bike → cardio) until you touch it. Server: `exercises.kind` column (`strength` default), accepted by `POST /exercises` and `PUT /exercises/<id>`; Walk, Run and Bike are marked cardio once on the upgrade (a later flip back sticks) and after importing a backup written before 1.13.0; fresh installs seed them as cardio. New `tests/dom-e2e.mjs` clicks through the real front end under jsdom (not part of the build gate).</p>"
 			}
 		}
 	},
 	"releases": [
+		{
+			"version": "1.13.0",
+			"released": "2026-11-23",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.13.0.zip"
+		},
 		{
 			"version": "1.12.0",
 			"released": "2026-11-16",
@@ -44,11 +49,6 @@
 			"version": "1.11.2",
 			"released": "2026-11-11",
 			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.2.zip"
-		},
-		{
-			"version": "1.11.1",
-			"released": "2026-11-11",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.1.zip"
 		}
 	]
 }
