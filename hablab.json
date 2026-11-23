@@ -14,17 +14,22 @@
 			}
 		},
 		"beta": {
-			"version": "1.13.0",
+			"version": "1.14.0",
 			"requires": "5.8",
 			"tested": "6.8",
 			"requires_php": "7.4",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.13.0.zip",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.14.0.zip",
 			"sections": {
-				"changelog": "<h4>1.13.0</h4><p>Cardio rows on the Exercise sheet (Chris's layout A). Every exercise is now either **strength** or **cardio**; a cardio exercise's row drops the sets grid and shows just two big boxes — **miles** and **time**. They read and write the same `dist` / `time` values the small cardio column always stored, so every walk and run already logged appears in the new boxes untouched, and the \"last time\" ghosts keep working. In the time box the phone's number pad (which has a decimal point but no colon) types a colon for you: `32.15` reads `32:15`, `1.05.30` reads `1:05:30`; plain minutes (`32`) are still fine. Strength rows are unchanged, small cardio column included, and \"+ SET\" leaves cardio rows alone. The master list (\"EXERCISES…\") gains a strength | cardio switch per exercise — flip it and every sheet follows at once, nothing already logged is erased — and both \"new exercise\" forms get the same switch, pre-set from the name (Walk / Run / Bike → cardio) until you touch it. Server: `exercises.kind` column (`strength` default), accepted by `POST /exercises` and `PUT /exercises/<id>`; Walk, Run and Bike are marked cardio once on the upgrade (a later flip back sticks) and after importing a backup written before 1.13.0; fresh installs seed them as cardio. New `tests/dom-e2e.mjs` clicks through the real front end under jsdom (not part of the build gate).</p>"
+				"changelog": "<h4>1.14.0</h4><p>Push-up counter on the Exercise page (Chris's own revision of mockup A). A card pinned between the week strip and the exercise rows: a header line — `PUSH-UPS · 4 SETS OF 10 · LAST SET 3:05 PM` — over a hairline rule, then the big total, one tally stroke per set (bundled in fives), UNDO, and a large `+10` button. One press logs one set of 10 and the total moves at once; UNDO takes back the newest set. A press on today's sheet is stamped with the device's clock; a set added to an earlier day carries no time. Past ten sets the tally bundles shrink so a 200-push-up day still fits beside the buttons. The day keeps its total: each day's number rides under its date on the week strip and in the unfolded month (the line only appears once the month holds push-ups), a day with any push-ups gets the solid \"logged\" dot, and a past day's card shows the span of the day (`7:42 AM – 3:05 PM`) instead of \"last set\". Archived (locked) and future days show the card read-only, and not at all when they hold none. Stats gains a Push-ups card for the viewed month: total, best day, average per elapsed day, and one bar per day. Server: new `pushup_sets` table (one row per press), `POST /pushups`, `DELETE /pushups/<id>`, the month payload gains `pushups`, the back-arrow floor counts push-up days, backups/export/import carry the table (a backup from before 1.14.0 leaves current push-ups untouched), and the set size lives in the `pushup_set` setting (default 10 — no on-screen control for it yet). Pure helpers in a new `lib/pushups.js`, unit-tested with the rest.</p>"
 			}
 		}
 	},
 	"releases": [
+		{
+			"version": "1.14.0",
+			"released": "2026-11-23",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.14.0.zip"
+		},
 		{
 			"version": "1.13.0",
 			"released": "2026-11-23",
@@ -44,11 +49,6 @@
 			"version": "1.11.3",
 			"released": "2026-11-11",
 			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.3.zip"
-		},
-		{
-			"version": "1.11.2",
-			"released": "2026-11-11",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.2.zip"
 		}
 	]
 }
