@@ -14,17 +14,22 @@
 			}
 		},
 		"beta": {
-			"version": "1.14.0",
+			"version": "1.15.0",
 			"requires": "5.8",
 			"tested": "6.8",
 			"requires_php": "7.4",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.14.0.zip",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.15.0.zip",
 			"sections": {
-				"changelog": "<h4>1.14.0</h4><p>Push-up counter on the Exercise page (Chris's own revision of mockup A). A card pinned between the week strip and the exercise rows: a header line — `PUSH-UPS · 4 SETS OF 10 · LAST SET 3:05 PM` — over a hairline rule, then the big total, one tally stroke per set (bundled in fives), UNDO, and a large `+10` button. One press logs one set of 10 and the total moves at once; UNDO takes back the newest set. A press on today's sheet is stamped with the device's clock; a set added to an earlier day carries no time. Past ten sets the tally bundles shrink so a 200-push-up day still fits beside the buttons. The day keeps its total: each day's number rides under its date on the week strip and in the unfolded month (the line only appears once the month holds push-ups), a day with any push-ups gets the solid \"logged\" dot, and a past day's card shows the span of the day (`7:42 AM – 3:05 PM`) instead of \"last set\". Archived (locked) and future days show the card read-only, and not at all when they hold none. Stats gains a Push-ups card for the viewed month: total, best day, average per elapsed day, and one bar per day. Server: new `pushup_sets` table (one row per press), `POST /pushups`, `DELETE /pushups/<id>`, the month payload gains `pushups`, the back-arrow floor counts push-up days, backups/export/import carry the table (a backup from before 1.14.0 leaves current push-ups untouched), and the set size lives in the `pushup_set` setting (default 10 — no on-screen control for it yet). Pure helpers in a new `lib/pushups.js`, unit-tested with the rest.</p>"
+				"changelog": "<h4>1.15.0</h4><p>Reorder columns, add a project from the header, and a Settings link. (1) **Move a column**: the Edit Habit and Edit Category dialogs gain a \"Position · column 3 of 8\" line with `◀ MOVE LEFT` / `MOVE RIGHT ▶` buttons. Each press shifts that column one place and saves at once — no Save needed, the dialog stays open for repeat presses, and the button switches off at either end. The order is the column's own, so it is the same in every month. Duplicate-name habit badges (B1, B2…), which are numbered by column order, are re-dealt after a move. (2) **\"+\" on Blocks**: a plus sits beside the gear on the Blocks tab only; it opens New Category and the saved project lands as the last column, scrolled into view. Until now the app had no way to add a time-block column at all. It is hidden on archived (locked) months, like the other editing controls. (3) **Settings link** (banked): the HAB•LAB row on the WordPress Plugins screen now starts with \"Settings\", which opens Settings → HAB•LAB, where the passphrase is set. Server: `POST /habits/order` and `POST /categories/order` take the ids on screen in the order wanted and re-deal the sort slots those columns already occupy (so columns that aren't on the viewed month's sheet stay put; tied slots are opened up). Pure helpers in a new `lib/order.js`, unit-tested with the rest.</p>"
 			}
 		}
 	},
 	"releases": [
+		{
+			"version": "1.15.0",
+			"released": "2026-12-15",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.15.0.zip"
+		},
 		{
 			"version": "1.14.0",
 			"released": "2026-11-23",
@@ -44,11 +49,6 @@
 			"version": "1.11.4",
 			"released": "2026-11-11",
 			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.4.zip"
-		},
-		{
-			"version": "1.11.3",
-			"released": "2026-11-11",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.3.zip"
 		}
 	]
 }
