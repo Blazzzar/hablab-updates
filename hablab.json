@@ -14,17 +14,22 @@
 			}
 		},
 		"beta": {
-			"version": "1.15.0",
+			"version": "1.16.0",
 			"requires": "5.8",
 			"tested": "6.8",
 			"requires_php": "7.4",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.15.0.zip",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.16.0.zip",
 			"sections": {
-				"changelog": "<h4>1.15.0</h4><p>Reorder columns, add a project from the header, and a Settings link. (1) **Move a column**: the Edit Habit and Edit Category dialogs gain a \"Position · column 3 of 8\" line with `◀ MOVE LEFT` / `MOVE RIGHT ▶` buttons. Each press shifts that column one place and saves at once — no Save needed, the dialog stays open for repeat presses, and the button switches off at either end. The order is the column's own, so it is the same in every month. Duplicate-name habit badges (B1, B2…), which are numbered by column order, are re-dealt after a move. (2) **\"+\" on Blocks**: a plus sits beside the gear on the Blocks tab only; it opens New Category and the saved project lands as the last column, scrolled into view. Until now the app had no way to add a time-block column at all. It is hidden on archived (locked) months, like the other editing controls. (3) **Settings link** (banked): the HAB•LAB row on the WordPress Plugins screen now starts with \"Settings\", which opens Settings → HAB•LAB, where the passphrase is set. Server: `POST /habits/order` and `POST /categories/order` take the ids on screen in the order wanted and re-deal the sort slots those columns already occupy (so columns that aren't on the viewed month's sheet stay put; tied slots are opened up). Pure helpers in a new `lib/order.js`, unit-tested with the rest.</p>"
+				"changelog": "<h4>1.16.0</h4><p>Show the current passphrase in WordPress admin (Chris's call, with the trade-off understood). Settings → HAB•LAB → Passphrase now has a \"Current passphrase: •••••••• [Show]\" line. Pressing Show prints the passphrase for that one page load, to the admin who pressed it; Hide (or any reload) masks it again. Until now only a one-way hash was stored, which can't be turned back into the words, so the plugin now also keeps a readable copy whenever a passphrase is saved: encrypted with AES-256-GCM under a key derived from the site's secret salts in `wp-config.php`. A database dump or a JSON backup alone does not reveal it (it isn't in exports at all), but anyone with WordPress admin access, or with both the site's files and its database, can read it. Login still checks only the hash. The copy is shown only if it matches the hash, so what you see is always the passphrase that unlocks the app right now; if the site's salts are ever rotated it simply can't be shown until re-entered. **A passphrase saved before this version can't be shown** — the page says so — until it is entered again on that page (the same one is fine; devices already logged in stay logged in). New `tests/tests-auth.php` exercises the real `Hablab_Auth`.</p>"
 			}
 		}
 	},
 	"releases": [
+		{
+			"version": "1.16.0",
+			"released": "2026-12-15",
+			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.16.0.zip"
+		},
 		{
 			"version": "1.15.0",
 			"released": "2026-12-15",
@@ -44,11 +49,6 @@
 			"version": "1.12.0",
 			"released": "2026-11-16",
 			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.12.0.zip"
-		},
-		{
-			"version": "1.11.4",
-			"released": "2026-11-11",
-			"download_url": "https://blazzzar.github.io/hablab-updates/zips/hablab-1.11.4.zip"
 		}
 	]
 }
